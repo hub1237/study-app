@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Study App – Public</title>
+<style>
+  body{font-family:Arial;background:#f4f6fb;margin:0;padding:16px}
+  h1{text-align:center}
+  .card{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+  .q{font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>📘 Study App</h1>
+
+<div class="card">
+  <h3>🧠 Latest Questions</h3>
+  <div id="qa">Loading...</div>
+</div>
+
+<script>
+fetch("data.json")
+  .then(r=>r.json())
+  .then(d=>{
+    const box=document.getElementById("qa");
+    if(!d.qa || d.qa.length===0){
+      box.innerText="Abhi koi data nahi hai";
+      return;
+    }
+    box.innerHTML="";
+    d.qa.slice(0,3).forEach(x=>{
+      box.innerHTML+=`<div class="card">
+        <div class="q">Q: ${x.question}</div>
+        <div>A: ${x.answer}</div>
+      </div>`;
+    });
+  })
+  .catch(()=>{ document.getElementById("qa").innerText="Data load nahi ho pa raha"; });
+</script>
+
+</body>
+</html>
